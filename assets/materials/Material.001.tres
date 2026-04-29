@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://dmlg7xljsduc2"]
+
+[ext_resource type="Texture2D" uid="uid://di1ma0qx442fp" path="res://assets/textures/Restaurant_Textures/Restaurant_ImphenziaPalette02.png.png" id="1_6fhps"]
+[ext_resource type="Texture2D" uid="uid://ggo2k85eh1pe" path="res://assets/textures/Restaurant_Textures/Restaurant_ImphenziaPalette02-Roughness.png.png" id="2_ov5mq"]
+
+[resource]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_6fhps")
+metallic_texture = ExtResource("2_ov5mq")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ov5mq")
+roughness_texture_channel = 1
+texture_filter = 2

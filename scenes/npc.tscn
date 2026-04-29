@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://d08lduo1hrpsq"]
+
+[ext_resource type="Script" uid="uid://k1e7iq3r8uyq" path="res://scripts/npc.gd" id="1_abqhh"]
+[ext_resource type="PackedScene" uid="uid://csek01uhnrldk" path="res://assets/models/entitties/LowPolyCharacterTutorialMirrored.blend" id="1_nh2m4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_abqhh"]
+size = Vector3(0.27246094, 1.0898438, 0.29785156)
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_abqhh")
+
+[node name="LowPolyCharacterTutorialMirrored" parent="." instance=ExtResource("1_nh2m4")]
+
+[node name="Skeleton3D" parent="LowPolyCharacterTutorialMirrored/Armature_001" index="0"]
+bones/0/position = Vector3(0, -0.08493173, 0)
+bones/5/rotation = Quaternion(0.061202817, 0.1768439, 0.85625345, -0.48146707)
+bones/6/rotation = Quaternion(-0.25786832, 0.045973647, -0.33189756, 0.9062199)
+bones/7/rotation = Quaternion(0.23107342, -0.017922979, -0.14400727, 0.9620529)
+bones/8/rotation = Quaternion(-0.033742968, -0.00035104417, -0.011088247, 0.99936897)
+bones/9/rotation = Quaternion(-0.29546967, 0.03674228, 0.8044316, 0.51404035)
+bones/10/rotation = Quaternion(-0.26388884, -0.036988813, 0.29770765, 0.9167141)
+bones/11/rotation = Quaternion(0.2625393, -0.021376116, 0.2056399, 0.94251174)
+bones/12/rotation = Quaternion(-0.033742968, 0.000351028, 0.011088311, 0.99936897)
+bones/13/rotation = Quaternion(0.00795037, 0.16952227, 0.9854943, -0.00010776798)
+bones/14/rotation = Quaternion(-0.27956265, -0.009281552, 0.016806489, 0.9599355)
+bones/15/rotation = Quaternion(0.5862099, -0.0022810325, -0.19830279, 0.78551185)
+bones/16/rotation = Quaternion(-0.38884562, 0.15973938, 0.9053979, 0.059474245)
+bones/17/rotation = Quaternion(-0.27901778, 0.009299192, -0.022258658, 0.9599829)
+bones/18/rotation = Quaternion(0.5616563, -0.10256757, 0.24145971, 0.78467786)
+bones/19/position = Vector3(-0.6641296, -0.52231956, -1.1791027)
+bones/20/position = Vector3(-0.3129381, -1.5046353, 1.5836669e-07)
+bones/20/rotation = Quaternion(-0.21355483, 0.6820391, 0.6641722, -0.2192997)
+bones/21/position = Vector3(1.0023856, -0.52231956, -1.1791027)
+bones/22/position = Vector3(0.3129381, -1.5046353, 1.5836669e-07)
+bones/22/rotation = Quaternion(0.21355483, 0.6820391, 0.6641722, 0.2192997)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0053710938, 0.6144035, -0.04638672)
+shape = SubResource("BoxShape3D_abqhh")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+target_desired_distance = 0.1
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
+
+[editable path="LowPolyCharacterTutorialMirrored"]

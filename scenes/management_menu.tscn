@@ -1,0 +1,177 @@
+[gd_scene load_steps=7 format=3 uid="uid://c76m1xwmjsu3q"]
+
+[ext_resource type="Theme" uid="uid://d1k6aae6irlgm" path="res://assets/layoutAssets/Themes/management_menu.tres" id="1_1s1ar"]
+[ext_resource type="Script" uid="uid://dk0abtirn3raw" path="res://scripts/management_menu.gd" id="1_xj74v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_36fwe"]
+bg_color = Color(0.4268393, 0.010014926, 3.080368e-06, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23611712, 0.011153244, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+corner_detail = 20
+shadow_color = Color(0.1885114, 0.05987665, 0, 0.6)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xj74v"]
+bg_color = Color(1, 0.42638883, 0.35185277, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.64754045, 0.064688936, 0.0026515713, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+corner_detail = 20
+shadow_color = Color(0.1885114, 0.05987665, 0, 0.6)
+shadow_size = 1
+
+[sub_resource type="Theme" id="Theme_36fwe"]
+Button/colors/font_outline_color = Color(0.8246859, 0.8107905, 0.79887414, 1)
+Button/constants/outline_size = 8
+Button/font_sizes/font_size = 27
+Button/styles/focus = SubResource("StyleBoxFlat_36fwe")
+Button/styles/hover = SubResource("StyleBoxFlat_36fwe")
+Button/styles/normal = SubResource("StyleBoxFlat_xj74v")
+Button/styles/pressed = SubResource("StyleBoxFlat_36fwe")
+
+[sub_resource type="Theme" id="Theme_xj74v"]
+
+[node name="ManagementMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xj74v")
+anim_Speed = 0.1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.062000003
+anchor_right = 0.95500004
+anchor_bottom = 0.95900005
+offset_left = 0.15499878
+offset_top = 0.23999786
+offset_right = -0.1550293
+offset_bottom = 0.17993164
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_1s1ar")
+theme_override_constants/separation = -1
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8.64
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="CloseButton" type="Button" parent="VBoxContainer/Control/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+theme = SubResource("Theme_36fwe")
+text = "⨉"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("1_1s1ar")
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tab1"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/Control/PanelContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("1_1s1ar")
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/PanelContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tab2"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/Control/PanelContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("1_1s1ar")
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/PanelContainer/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tab3"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("1_1s1ar")
+theme_override_constants/separation = -5
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 0
+theme = SubResource("Theme_xj74v")
+theme_override_constants/h_separation = 0
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_constants/h_separation = 0
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_constants/h_separation = 0
+
+[connection signal="pressed" from="VBoxContainer/Control/PanelContainer/MarginContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_button1_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button3" to="." method="_on_button_3_pressed"]
